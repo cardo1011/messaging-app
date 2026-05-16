@@ -7,6 +7,10 @@ export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState(null);
 
+  const [messageText, setMessageText] = useState('');
+  const [messageStatus, setMessageStatus] = useState('');
+  const [messageError, setMessageError] = useState('');
+
   useEffect(() => {
     fetch('/api/user', { credentials: 'include' })
       .then(res => {
@@ -24,6 +28,39 @@ export default function DashboardPage() {
   function logout() {
     document.cookie = 'auth=; max-age=0; path=/';
     router.replace('/login');
+  }
+
+  async function sendMessage(event){
+    event.preventDefault();
+
+    setMessageStatus('');
+    setMessageError('');
+
+    if (!messageText.trim()) {
+        setMessageError('Enter a message.');
+        return;
+    }
+
+    const response = await fetch('/api/sendMessage', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify({
+            userName: user.userName,
+            text: messageText,
+        }),
+    });
+
+    const result = await response.json();
+
+    if (result.status) {
+        setMessageText('');
+        setMessageStatus('Message sent.');
+    } else {
+        setMessageError(result.error || 'Message failed to send...');
+    }
   }
 
   if (!user) {
@@ -48,6 +85,9 @@ export default function DashboardPage() {
         <div className="user-card">
           <h2>Welcome, {user.userName}!</h2>
           <p>You are logged in. This is your dashboard.</p>
+
+          // poop
+
           <pre className="user-json">{JSON.stringify(user, null, 2)}</pre>
         </div>
       </div>
