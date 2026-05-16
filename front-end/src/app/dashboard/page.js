@@ -86,7 +86,20 @@ export default function DashboardPage() {
           <h2>Welcome, {user.userName}!</h2>
           <p>You are logged in. This is your dashboard.</p>
 
-          // poop
+          <form onSubmit = {sendMessage}>
+            <h3>Send Message</h3>
+
+            <input
+                type = "text"
+                value = {messageText}
+                placeholder = "Enter message here..."
+                onChange = {event => setMessageText(event.target.value)}
+            />
+            <button type = "submit">Send Message</button>
+          </form>
+
+          {messageStatus && <p>{messageStatus}</p>}
+          {messageError && <p style = {{color: '#6497b1'}}> {messageError}</p>}
 
           <pre className="user-json">{JSON.stringify(user, null, 2)}</pre>
         </div>
