@@ -124,63 +124,113 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="dashboard">
-      <nav className="navbar">
-        <div className="navbar-logo">App</div>
-        <div className="navbar-right">
-          <span className="navbar-user">{user.userName}</span>
-          <button className="btn-ghost" onClick={logout}>
+    <div className="dashboard-page">
+
+      {/* SIDEBAR */}
+      <div className="sidebar">
+
+        <div className="sidebar-top">
+          <h2>Rooms</h2>
+
+          <button
+            className="logout-btn"
+            onClick={logout}
+          >
             Logout
           </button>
         </div>
-      </nav>
 
-      <div className="main">
-        <div className="user-card">
-          <h2>Welcome, {user.userName}!</h2>
-          <p>You are logged in. This is your dashboard.</p>
-
-          <form onSubmit={sendMessage}>
-            <h3>Send Message</h3>
-
-            <input
-              type="text"
-              value={messageText}
-              placeholder="Enter message here..."
-              onChange={(event) => setMessageText(event.target.value)}
-            />
-            <button type="submit">Send Message</button>
-          </form>
-
-          {messageStatus && <p>{messageStatus}</p>}
-          {messageError && <p style={{ color: "#6497b1" }}> {messageError}</p>}
-
-          {/* <pre className="user-json">{JSON.stringify(user, null, 2)}</pre> */}
-
-          <div className="create-room">
-            <form onSubmit={createChatRoom}>
-              <h3>Create New Chat Room</h3>
-              <input
-                type="text"
-                value={chatRoomName}
-                placeholder="Enter chat room name here..."
-                onChange={(event) => setChatRoomName(event.target.value)}
-              />
-              <button>Create</button>
-            </form>
-          </div>
-        </div>
         <div className="room-list">
-          <h3>List of active rooms</h3>
-          {roomsList.map((roomData) => {
+          {roomsList.map((roomData, index) => {
             return (
-              <div>
-                <div>{roomData.roomName}</div>
+              <div
+                key={index}
+                className="room-card"
+              >
+                {roomData.roomName}
               </div>
             );
           })}
         </div>
+
       </div>
+
+      {/* MAIN PANEL */}
+      <div className="main-panel">
+
+        <div className="dashboard-card">
+
+          <h1>
+            Welcome, {user.userName} 👋
+          </h1>
+
+          <p>
+            Your futuristic chat dashboard.
+          </p>
+
+          {/* SEND MESSAGE */}
+          <form onSubmit={sendMessage}>
+
+            <h3>Send Message</h3>
+
+            <div className="input-row">
+
+              <input
+                type="text"
+                value={messageText}
+                placeholder="Enter message here..."
+                onChange={(event) =>
+                  setMessageText(event.target.value)
+                }
+              />
+
+              <button type="submit">
+                Send
+              </button>
+
+            </div>
+
+          </form>
+
+          {messageStatus && (
+            <p className="success-msg">
+              {messageStatus}
+            </p>
+          )}
+
+          {messageError && (
+            <p className="error-msg">
+              {messageError}
+            </p>
+          )}
+
+          {/* CREATE ROOM */}
+          <form onSubmit={createChatRoom}>
+
+            <h3>Create New Chat Room</h3>
+
+            <div className="input-row">
+
+              <input
+                type="text"
+                value={chatRoomName}
+                placeholder="Enter room name..."
+                onChange={(event) =>
+                  setChatRoomName(event.target.value)
+                }
+              />
+
+              <button type="submit">
+                Create
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
     </div>
   );
-}
