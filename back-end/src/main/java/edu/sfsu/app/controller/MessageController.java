@@ -36,6 +36,10 @@ public class MessageController {
      }
 
      @GetMapping("/messages")
+     public Map<String, Object> getMessages() {
+          List<Message> messages = messageRepository.findAll();
+          return response(true, messages, null);
+     }
 
      private Map<String, Object> response(boolean status, Object data, String error) {
           Map<String, Object> result = new HashMap<>();
