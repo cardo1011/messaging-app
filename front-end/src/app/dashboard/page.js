@@ -16,6 +16,7 @@ export default function DashboardPage() {
   const [chatRoomName, setChatRoomName] = useState("Room#" + randomNum);
 
   const [roomsList, setRoomsList] = useState([]);
+  const [messages, setMessages] = useState([]);
 
   function getRooms() {
     fetch("/api/listRooms", {
@@ -37,8 +38,22 @@ export default function DashboardPage() {
       });
   }
 
+  function getMessages() {
+  fetch("/api/messages", {
+    method: "GET",
+    credentials: "include",
+  })
+    .then((res) => res.json())
+    .then((apiRes) => {
+        if (apiRes.status) {
+            setMessages(apiRes.data);
+        }
+    });
+  }
+
   useEffect(() => {
     getRooms(); //lists all links when dashboard first loads
+    getMessages();
 
     fetch("/api/user", { credentials: "include" })
       .then((res) => {
@@ -86,6 +101,7 @@ export default function DashboardPage() {
     if (result.status) {
       setMessageText("");
       setMessageStatus("Message sent.");
+      getMessages();
     } else {
       setMessageError(result.error || "Message failed to send...");
     }
@@ -154,6 +170,20 @@ export default function DashboardPage() {
 
           {messageStatus && <p>{messageStatus}</p>}
           {messageError && <p style={{ color: "#6497b1" }}> {messageError}</p>}
+
+          <div className="messages-list">
+          <h3>Messages</h3>
+
+          {messages.length === 0 ? (
+           <p>No messages yet.</p>
+          ) : (
+            messages.map((message) => (
+                <div key={message.id} className="message-item">
+                    <strong>{message.userName}</strong>: {message.text}
+                </div>
+            ))
+          )}
+        </div>
 
           {/* <pre className="user-json">{JSON.stringify(user, null, 2)}</pre> */}
 
