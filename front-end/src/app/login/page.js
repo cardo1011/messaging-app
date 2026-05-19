@@ -1,5 +1,6 @@
 'use client';
 
+import './login.css';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -37,8 +38,8 @@ export default function LoginPage() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <div className="auth-logo">App</div>
-        <div className="auth-subtitle">Class project template.</div>
+        <div className="auth-logo">CSC413 NEXUS CHAT-ROOM</div>
+        <div className="auth-subtitle">Welcome to our Project.</div>
 
         <div className="auth-tabs">
           <button
