@@ -78,3 +78,12 @@ front-end/
 2. **Login** — verifies the password hash, creates an `AuthToken` in MongoDB, and sends an `auth` cookie to the browser.
 3. **GET /user** — reads the `auth` cookie, looks up the token, and returns the user's info.
 4. **Logout** — the front-end clears the cookie and redirects to `/login`.
+
+
+## Team Contributions
+
+### Francine
+- Implemented View Messages feature
+- Added GET /messages backend endpoint
+- Added dynamic frontend message rendering on dashboard
+- Updated dashboard UI/CSS styling
