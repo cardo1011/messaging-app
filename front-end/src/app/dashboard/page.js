@@ -13,10 +13,39 @@ export default function DashboardPage() {
 
   let randomNum = Math.floor(Math.random() * 9999);
   const [chatRoomName, setChatRoomName] = useState("Room#" + randomNum);
-  const [createRoomStatus, setCreateRoomStatus] = useState("");
-  const [createRoomError, setCreateRoomError] = useState("");
+  // const [createRoomStatus, setCreateRoomStatus] = useState("");
+  // const [createRoomError, setCreateRoomError] = useState("");
+
+  const [roomsList, setRoomsList] = useState([]);
+
+  function getRooms() {
+    // setGetRoomsStatus("");
+    // setGetRoomsError("");
+
+    fetch("/api/listRooms", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      // body: JSON.stringify({}),
+    })
+      .then((res) => {
+        console.log(res);
+        if (res.ok) {
+          return res.json();
+        } else {
+          router.replace("/login");
+        }
+      })
+      .then((apiRes) => {
+        console.log(apiRes);
+        setRoomsList(apiRes.data);
+      });
+  }
 
   useEffect(() => {
+    getRooms();
     fetch("/api/user", { credentials: "include" })
       .then((res) => {
         if (!res.ok) {
@@ -150,6 +179,16 @@ export default function DashboardPage() {
               <button>Create</button>
             </form>
           </div>
+        </div>
+        <div className="room-list">
+          <h3>List of active rooms</h3>
+          {roomsList.map((roomData) => {
+            return (
+              <div>
+                <div>{roomData.roomName}</div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
