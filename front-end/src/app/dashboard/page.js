@@ -16,7 +16,7 @@ export default function DashboardPage() {
   const [chatRoomName, setChatRoomName] = useState("Room#" + randomNum);
 
   const [roomsList, setRoomsList] = useState([]);
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState([]); //view message feature
 
   function getRooms() {
     fetch("/api/listRooms", {
@@ -38,6 +38,7 @@ export default function DashboardPage() {
       });
   }
 
+//fetch messages from backend
   function getMessages() {
   fetch("/api/messages", {
     method: "GET",
@@ -171,6 +172,7 @@ export default function DashboardPage() {
           {messageStatus && <p>{messageStatus}</p>}
           {messageError && <p style={{ color: "#6497b1" }}> {messageError}</p>}
 
+          // messages display section
           <div className="messages-list">
           <h3>Messages</h3>
 

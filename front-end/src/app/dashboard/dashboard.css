@@ -177,3 +177,112 @@ button:hover {
 .error-msg {
     color: #ef4444;
 }
+
+/* Dashboard message UI styling */
+.dashboard {
+    min-height: 100vh;
+    background: #020617;
+    color: white;
+    padding: 24px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.navbar-logo {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.main {
+    display:grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.user-card,
+.room-list {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 0 30px rgba(0,255,255,0.12);
+}
+
+.user-card h2,
+.user-card h3,
+.room-list h3 {
+    color: white;
+}
+
+.user-card p,
+.room-list div {
+    color: #cbd5e1;
+}
+
+.user-card form {
+    margin-top: 24px;
+}
+
+.user-card input {
+    width: 70%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    margin-right: 10px;
+    background: #334155;
+    color: white;
+}
+
+.messages-list {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(30, 41, 59, 0.7);
+}
+
+.messages-items {
+    padding: 12px 14px;
+    margin-top: 10px;
+    border-radius: 14px;
+    background: rgba(51, 65, 85, 0.9);
+    color: #e2e8f0;
+}
+
+.message-item strong {
+    color: #67e8f9;
+}
+
+.room-list > div {
+    padding: 12px 14px;
+    margin-top: 10px;
+    border-radius: 14px;
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.btn-ghost {
+    background: linear-gradient(90deg, #00e5ff, #9333ea);
+}
+
+@media (max-width: 800px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .user-card input {
+    width: 100%;
+    margin-bottom: 10px;
+    }
+}
