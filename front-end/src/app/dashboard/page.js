@@ -13,25 +13,18 @@ export default function DashboardPage() {
 
   let randomNum = Math.floor(Math.random() * 9999);
   const [chatRoomName, setChatRoomName] = useState("Room#" + randomNum);
-  // const [createRoomStatus, setCreateRoomStatus] = useState("");
-  // const [createRoomError, setCreateRoomError] = useState("");
 
   const [roomsList, setRoomsList] = useState([]);
 
   function getRooms() {
-    // setGetRoomsStatus("");
-    // setGetRoomsError("");
-
     fetch("/api/listRooms", {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
       },
       credentials: "include",
-      // body: JSON.stringify({}),
     })
       .then((res) => {
-        console.log(res);
         if (res.ok) {
           return res.json();
         } else {
@@ -39,13 +32,13 @@ export default function DashboardPage() {
         }
       })
       .then((apiRes) => {
-        console.log(apiRes);
         setRoomsList(apiRes.data);
       });
   }
 
   useEffect(() => {
-    getRooms();
+    getRooms(); //lists all links when dashboard first loads
+
     fetch("/api/user", { credentials: "include" })
       .then((res) => {
         if (!res.ok) {
@@ -100,9 +93,6 @@ export default function DashboardPage() {
   async function createChatRoom(event) {
     event.preventDefault();
 
-    setCreateRoomStatus("");
-    setCreateRoomError("");
-
     const response = await fetch("/api/createRoom", {
       method: "POST",
       headers: {
@@ -117,11 +107,10 @@ export default function DashboardPage() {
     const result = await response.json();
 
     if (result.status) {
-      // console.log(`Chat room ${chatRoomName} created`);
       setChatRoomName("");
-      setCreateRoomStatus("Chat room ${chatRoomName} created");
+      getRooms(); // loads list of rooms after adding a new one to the list of rooms
     } else {
-      setMessageError(result.error || "Failed to create new room...");
+      console.log(result.error || "Failed to create new room...");
     }
   }
 
