@@ -82,6 +82,18 @@ front-end/
 
 ## Team Contributions
 
+### Ricardo Munoz:
+- back-end: /listRooms
+- front-end: getRooms()
+
+### Dong Wu Yu
+- back-end: /createRoom
+- front-end: createChatRoom()
+
+### Cherese Jordan
+- back-end: /sendMessage ; chat room pages
+- front-end: sendMessage() ; chat room pages
+- 
 ### Francine
 - Implemented View Messages feature
 - Added GET /messages backend endpoint
