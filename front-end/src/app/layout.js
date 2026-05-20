@@ -6,8 +6,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata = {
-  title: 'CSC413 Nexus-Chat',
-  description: 'Futuristic messaging platform',
+  title: 'G5 Chatrooms',
+  description: 'Chat with friends online',
 };
 
 export default function RootLayout({ children }) {

@@ -143,7 +143,7 @@ export default function DashboardPage() {
   return (
     <div className="dashboard">
       <nav className="navbar">
-        <div className="navbar-logo">App</div>
+        <div className="navbar-logo">G5 Chatrooms</div>
         <div className="navbar-right">
           <span className="navbar-user">{user.userName}</span>
           <button className="btn-ghost" onClick={logout}>
@@ -172,7 +172,7 @@ export default function DashboardPage() {
           {messageStatus && <p>{messageStatus}</p>}
           {messageError && <p style={{ color: "#6497b1" }}> {messageError}</p>}
 
-          // messages display section
+
           <div className="messages-list">
           <h3>Messages</h3>
 
