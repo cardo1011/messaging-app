@@ -1,3 +1,17 @@
+### Group Members and what they contributed
+1. Ricardo Munoz:
+    - back-end: /listRooms
+    - front-end: getRooms()
+2. Dong Wu Yu
+    - back-end: /createRoom
+    - front-end: createChatRoom()
+3. Cherese Jordan
+    - back-end: /sendMessage
+    - front-end: sendMessage()
+4. Francine Elayba
+    - back-end: /messages
+    - front-end: no formal function but did an inline rendering of messages to the UI
+
 # Back-End (Spring Boot)
 
 ## How to Run
@@ -352,3 +366,4 @@ public ResponseEntity<ApiResponse<Object>> createPost(
 6. Create `dto/YourResponse.java` for the response data (fields + constructor + getters)
 7. Add `@Autowired private YourModelRepository yourModelRepository;` in a controller
 8. Write route methods that call `save()`, `findBy...()`, etc. and return `success()` or `error()`
+
