@@ -10,7 +10,7 @@
     - front-end: sendMessage()
 4. Francine Elayba
     - back-end: /messages
-    - front-end: no formal function but did an inline rendering of messages to the UI
+    - front-end: getMessages() + inline rendering of messages to the UI
 
 # Back-End (Spring Boot)
 
