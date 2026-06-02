@@ -1,10 +1,21 @@
-# Full-Stack Template
+# Messaging Application
 
-A simple full-stack starter for class projects.
+A full-stack messaging application built with React, Spring Boot, and MongoDB. Users can create chat rooms, exchange messages, and view chat history stored in MongoDB.
 
-- **Back-end:** Spring Boot + MongoDB
-- **Front-end:** Next.js
+## Tech Stack
 
+- Frontend: React / Next.js
+- Backend: Spring Boot
+- Database: MongoDB
+- Authentication: Cookie-based session authentication
+
+## My Contributions
+
+- Implemented Spring Boot REST endpoints for creating and listing chat rooms.
+- Developed React components that allow users to create and browse available chat rooms.
+- Connected the React frontend to Spring Boot APIs for chat room management.
+- Worked with MongoDB collections used to persist chat room data.
+  
 ## Prerequisites
 
 - Java 17+
@@ -79,22 +90,12 @@ front-end/
 3. **GET /user** — reads the `auth` cookie, looks up the token, and returns the user's info.
 4. **Logout** — the front-end clears the cookie and redirects to `/login`.
 
+## Project Contributions
 
-## Team Contributions
-
-### Ricardo Munoz:
-- back-end: /listRooms
-- front-end: getRooms()
-
-### Dong Wu Yu
-- back-end: /createRoom
-- front-end: createChatRoom()
-
-### Cherese Jordan
+## Cherese Jordan
 - back-end: /sendMessage ; chat room pages
 - front-end: sendMessage() ; chat room pages
-- 
-### Francine
+## Francine
 - Implemented View Messages feature
 - Added GET /messages backend endpoint
 - Added dynamic frontend message rendering on dashboard
